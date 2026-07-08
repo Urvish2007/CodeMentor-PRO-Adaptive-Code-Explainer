@@ -1,5 +1,5 @@
 """
-CodeMentor Pro - Main Gradio App
+CodeMentor PRO - Main Gradio App
 """
 import os
 import difflib
@@ -80,7 +80,7 @@ def _citation_cards_html(citations: list) -> str:
 def build_session_report(code, language, level, breakdown_md, analogy_md,
                           errors_md, cleanup_md, optimal_md, docs_md, resources_md) -> str:
     report = (
-        "# CodeMentor Automata — Session Report\n\n"
+        "# CodeMentor PRO — Session Report\n\n"
         f"**Language:** {language}  |  **Explanation level:** {level}\n\n"
         "## Original Code\n"
         f"```{language}\n{code}\n```\n\n"
@@ -382,8 +382,8 @@ def on_refresh_progress():
 # UI
 # ---------------------------------------------------------------------------
 
-with gr.Blocks(title="CodeMentor Automata") as demo:
-    gr.Markdown("# 🧑‍💻 CodeMentor Automata\nYour personal, execution-verified coding coach.")
+with gr.Blocks(title="CodeMentor PRO") as demo:
+    gr.Markdown("# 🧑‍💻 CodeMentor PRO\nYour personal, execution-verified coding coach.")
 
     state_last_code = gr.State("")
     _initial_table, _initial_chart, _initial_summary = get_progress_snapshot()
