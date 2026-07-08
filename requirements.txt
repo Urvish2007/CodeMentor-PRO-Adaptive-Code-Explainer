@@ -1,0 +1,16 @@
+groq
+langchain
+langchain-community
+langchain-groq
+langchain-huggingface
+duckduckgo-search
+gradio
+chromadb
+sentence-transformers
+langgraph
+matplotlib
+pandas
+ddgs
+plotly
+python-dotenv
+requests
