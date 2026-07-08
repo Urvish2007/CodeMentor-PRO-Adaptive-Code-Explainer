@@ -1,13 +1,16 @@
 # 🧑‍💻 CodeMentor PRO
 
-**Your personal, execution-verified coding coach — it proves your code actually runs before it tells you what's wrong with it.**
+**My personal, execution-verified coding coach — it proves your code actually runs before it tells you what's wrong with it.**
 
 ![Python](https://img.shields.io/badge/python-3.x-blue)
 ![UI](https://img.shields.io/badge/UI-Gradio-orange)
 ![LLM](https://img.shields.io/badge/LLM-Groq-f55036)
 ![Execution](https://img.shields.io/badge/execution-local%20sandbox%20%2B%20Judge0%20CE-2ea44f)
 ![Memory](https://img.shields.io/badge/memory-ChromaDB-7952b3)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+![License](https://img.shields.io/badge/license-TBD-lightgrey)
+
+🔗 **Repo:** [github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer](https://github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer)
+🚀 **Live demo:** [huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO](https://huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO?logs=container)
 
 > Paste in your code and get a plan you can approve first. Then you get an explanation matched to your skill level, real error checking (not guesses), a cleanup diff, an optimization review, learning resources for your topic, and a running record of the mistakes you keep making — all in one Gradio app.
 
@@ -39,7 +42,9 @@
 
 ## 1. Introduction
 
-CodeMentor PRO is a single-page [Gradio](https://gradio.app) app built around one idea: **a code mentor shouldn't guess.** Most AI "explain my code" tools do everything through a language model's imagination — even deciding whether your code runs at all. CodeMentor PRO doesn't work that way. When it can, it actually *runs* your code (locally for Python, remotely through [Judge0](https://ce.judge0.com) for JavaScript, Java, and C++) before telling you whether there's a syntax error, a crash, or a performance problem. When real execution isn't available, it tells you plainly instead of quietly passing off a guess as fact.
+I built CodeMentor PRO as a single-page [Gradio](https://gradio.app) app around one idea I kept coming back to: **a code mentor shouldn't guess.** Most AI "explain my code" tools do everything through a language model's imagination — even deciding whether your code runs at all. I didn't want that. So when it's possible, CodeMentor PRO actually *runs* your code (locally for Python, remotely through [Judge0](https://ce.judge0.com) for JavaScript, Java, and C++) before it tells you whether there's a syntax error, a crash, or a performance problem. And when real execution isn't available, it says so plainly instead of quietly passing off a guess as fact.
+
+You can try the live version here: **[CodeMentor PRO on Hugging Face Spaces](https://huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO?logs=container)**, or grab the code from **[my GitHub repo](https://github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer)** and run it yourself.
 
 The app has three tabs:
 
@@ -47,25 +52,25 @@ The app has three tabs:
 - **Chat / Follow-up** — ask follow-up questions about whatever you last analyzed. The mentor remembers the code, language, and explanation level you were using.
 - **My Progress** — a dashboard of your submission history: an error table by language, a skill breakdown chart, and a plain summary of your weakest area.
 
-It's built for anyone who wants to get better at coding but doesn't want to just take an AI's word that their code is fine. That includes self-taught developers, CS students working through algorithms and data structures, bootcamp learners preparing for interviews, and anyone checking whether an "AI mentor" actually holds up once you look under the hood.
+I made this for people who want to actually get better at coding, not just get an AI to tell them their code is fine. That's self-taught developers, CS students working through algorithms and data structures, bootcamp learners prepping for interviews, and anyone who wants to check whether an "AI mentor" pitch actually holds up once you look under the hood.
 
 ## 2. Problem Statement
 
-Three gaps drove this project, and you can see each one directly in the code:
+Three gaps pushed me to build this, and you can see each one directly in the code:
 
-**1. LLM-only code tools can't tell you if your code actually works — they can only guess.** A language model reading a snippet has no way to know if a loop will hang, an index will go out of bounds, or a variable is undefined until the code actually runs. CodeMentor PRO fixes this by running code through real interpreters and compilers whenever one is available (`sandbox.py`, `judge0.py`), and by clearly labeling any result that *wasn't* checked this way (`error_detector.py`'s `verified_by_execution` flag and its "⚠️ Real execution unavailable this run" message). The difference between "I ran this and it timed out" and "I think this loop might be slow" is kept clear the whole way through, instead of being blurred into one confident-sounding answer.
+**1. LLM-only code tools can't tell you if your code actually works — they can only guess.** A language model reading a snippet has no way to know if a loop will hang, an index will go out of bounds, or a variable is undefined until the code actually runs. I fixed this by running code through real interpreters and compilers whenever one's available (`sandbox.py`, `judge0.py`), and by clearly labeling any result that *wasn't* checked this way (`error_detector.py`'s `verified_by_execution` flag and its "⚠️ Real execution unavailable this run" message). I wanted the difference between "I ran this and it timed out" and "I think this loop might be slow" to stay clear the whole way through, instead of getting blurred into one confident-sounding answer.
 
-**2. One explanation style doesn't work for both a beginner and a senior engineer.** A learner needs a plain, line-by-line walkthrough with one clear analogy. An experienced developer needs notes on architecture and complexity, not an explanation of what a `for` loop is. The three `LEVEL_PROMPTS` in `prompts.py` (Beginner / Intermediate / Expert) exist to stop the mentor from being either condescending or confusing, depending on who's using it.
+**2. One explanation style doesn't work for both a beginner and a senior engineer.** A learner needs a plain, line-by-line walkthrough with one clear analogy. An experienced developer needs notes on architecture and complexity, not an explanation of what a `for` loop is. I built three `LEVEL_PROMPTS` in `prompts.py` (Beginner / Intermediate / Expert) specifically so the mentor doesn't end up being either condescending or confusing, depending on who's using it.
 
-**3. Learners don't get a lasting picture of their own recurring mistakes.** Most code-review tools judge each submission on its own and forget it right after. CodeMentor PRO saves every submission's error profile (`store.record_submission`) to a persistent [ChromaDB](https://www.trychroma.com/) store. Once there's enough history for a language, it tells you plainly — in percentages — whether syntax, logic, or performance is your actual weak spot, instead of leaving you to notice the pattern yourself.
+**3. Learners don't get a lasting picture of their own recurring mistakes.** Most code-review tools judge each submission on its own and forget it right after. I made CodeMentor PRO save every submission's error profile (`store.record_submission`) to a persistent [ChromaDB](https://www.trychroma.com/) store. Once there's enough history for a language, it tells you plainly — in percentages — whether syntax, logic, or performance is your actual weak spot, instead of leaving you to notice the pattern yourself.
 
 ## 3. Features
 
-Each feature below is described exactly as it's built, with a real example of what it outputs (the JSON/text shapes defined in `prompts.py` and `error_detector.py`), so you can see what the app actually produces rather than a marketing description of it.
+I'm describing each feature below exactly as I built it, with a real example of what it outputs (the JSON/text shapes defined in `prompts.py` and `error_detector.py`), so you can see what the app actually produces rather than a sales pitch for it.
 
 ### 3.1 Plan → Approve Workflow (human-in-the-loop)
 
-Before any real analysis runs — before a single execution call or extra LLM request — the app calls `generate_plan()` and shows you what it's about to do. You then choose **Approve & Run Analysis** or **Cancel**. This exists so that a full analysis (which involves several LLM calls and possibly a remote Judge0 run) is always something you chose on purpose, not something that fires the moment you stop typing.
+Before any real analysis runs — before a single execution call or extra LLM request — the app calls `generate_plan()` and shows you what it's about to do. You then choose **Approve & Run Analysis** or **Cancel**. I added this step so that a full analysis (which involves several LLM calls and possibly a remote Judge0 run) is always something you chose on purpose, not something that fires the moment you stop typing.
 
 *Example plan output (from `PLAN_PROMPT`'s defined shape):*
 
@@ -109,15 +114,15 @@ Every snippet is explained at one of three levels you pick from a dropdown (`SUP
 }
 ```
 
-Note that this is exactly the kind of bug the *execution-verified* error detection (3.4) and the *logical-error* pass are built to catch, even though the code never crashes — it just silently returns the wrong answer sometimes.
+This is exactly the kind of bug the *execution-verified* error detection (3.4) and the *logical-error* pass are built to catch, even though the code never crashes — it just silently returns the wrong answer sometimes.
 
 ### 3.3 Screenshot-to-Code OCR
 
-Under an "📸 Or upload a code screenshot" accordion, you can upload an image instead of typing code. It's sent to Groq's vision model (`GROQ_VISION_MODEL`, default `qwen/qwen3.6-27b`) through `call_groq_vision_ocr()`, which is told to transcribe *only* the visible code, keeping indentation and symbols, with no commentary or markdown fences added. The extracted text goes straight into the code box, and the app immediately shows a reminder — *"Code extracted — please review it before running analysis, OCR can misread characters."* — instead of silently trusting it.
+Under an "📸 Or upload a code screenshot" accordion, you can upload an image instead of typing code. It goes to Groq's vision model (`GROQ_VISION_MODEL`, default `qwen/qwen3.6-27b`) through `call_groq_vision_ocr()`, which I told to transcribe *only* the visible code, keeping indentation and symbols, with no commentary or markdown fences added. The extracted text goes straight into the code box, and the app immediately shows a reminder — *"Code extracted — please review it before running analysis, OCR can misread characters."* — instead of silently trusting it.
 
 ### 3.4 Execution-Verified, Multi-Language Error Detection
 
-This is the core engineering idea of the project, so it's worth explaining precisely how it works.
+This is the core engineering idea behind the whole project, so let me explain precisely how it works.
 
 `error_detector.detect_errors()` calls a single dispatch point, `sandbox.execute_code()`, which routes by language:
 
@@ -130,7 +135,7 @@ This is the core engineering idea of the project, so it's worth explaining preci
 
 Because JS/Java/C++ code runs **remotely** through Judge0, you don't need Node, a JDK, or a C++ toolchain on your machine to get real, verified results for those three languages. Only Python needs a local interpreter, and that's the one already running the app.
 
-The Judge0 setup deliberately avoids Judge0's synchronous `wait=true` mode (Judge0's own docs say it doesn't scale well, and the free public instance rejects it outright). Instead, `judge0.py` submits the code, gets back a token, and checks in every second for up to about 15 tries. Source code and input are base64-encoded before sending, as Judge0 recommends, so code with quotes, newlines, or unicode can't break the request.
+I deliberately avoided Judge0's synchronous `wait=true` mode (Judge0's own docs say it doesn't scale well, and the free public instance rejects it outright). Instead, `judge0.py` submits the code, gets back a token, and checks in every second for up to about 15 tries. I base64-encode the source code and input before sending, as Judge0 recommends, so code with quotes, newlines, or unicode can't break the request.
 
 **The honesty mechanism:** every `ExecutionResult` carries an `engine_failure` flag, which is `True` *only* when the execution engine itself couldn't be reached or used (network error, Judge0 rate limit, timeout while checking, or no engine set up for that language) — never when your code simply has a bug. `detect_errors()` uses this flag to decide what to tell you:
 
@@ -163,7 +168,7 @@ The code runs cleanly (no syntax, runtime, or timeout issue — it's a *silent* 
 
 `cleanup_code()` (through `CLEANUP_PROMPT`) is told to change *only* naming, indentation, and structure — never the logic — and returns a `cleaned_code` string plus a bullet list of `changes_made`. The app then builds a real unified diff (`difflib.unified_diff`) between your original and the cleaned version, so you see exactly what changed, line by line.
 
-For Python, the app doesn't just trust the "don't change the logic" instruction — it checks it. `sandbox.verify_fix_equivalence()` actually *runs both versions* with the same input and compares the output. If they match, you see *"✅ Verified by execution: cleaned code produces identical output to the original."* If they don't match, you get a clear warning to review the cleaned version yourself, instead of a silent assumption that the LLM followed the rules correctly.
+For Python, I didn't just trust the "don't change the logic" instruction — I made the app check it. `sandbox.verify_fix_equivalence()` actually *runs both versions* with the same input and compares the output. If they match, you see *"✅ Verified by execution: cleaned code produces identical output to the original."* If they don't match, you get a clear warning to review the cleaned version yourself, instead of a silent assumption that the LLM followed the rules correctly.
 
 *Example diff for `find_max` (just renames, logic untouched):*
 
@@ -191,7 +196,7 @@ For Python, the app doesn't just trust the "don't change the logic" instruction 
 
 `suggest_optimal_solution()` (through `OPTIMIZATION_PROMPT`) has to report time/space complexity, the data structures used, and the algorithm pattern **every time** — even when nothing needs to change. If a better approach exists, it gives the improved code and explains why. If not, it has to justify why the current approach is already optimal, instead of just saying "looks fine."
 
-For Python, if an improved version is suggested, the app goes further than complexity theory — `sandbox.benchmark_two_versions()` actually runs both the original and the suggested code and reports the real wall-clock time and a calculated speedup.
+For Python, if an improved version is suggested, I take it further than complexity theory — `sandbox.benchmark_two_versions()` actually runs both the original and the suggested code and reports the real wall-clock time and a calculated speedup.
 
 *Example — `find_max` is already optimal, so the mentor has to explain why:*
 
@@ -212,7 +217,7 @@ For Python, if an improved version is suggested, the app goes further than compl
 
 ### 3.7 Topic-Aware Documentation & Resource Search
 
-Two related but separate search features, both built on a [LangGraph](https://langchain-ai.github.io/langgraph/) ReAct agent (`create_react_agent`) connected to a DuckDuckGo search tool and backed by `ChatGroq`:
+I built two related but separate search features, both on a [LangGraph](https://langchain-ai.github.io/langgraph/) ReAct agent (`create_react_agent`) connected to a DuckDuckGo search tool and backed by `ChatGroq`:
 
 - **Documentation lookup** (`search_documentation`) — reads your code's `import`/`from` lines with a regex, filters out a fixed list of common standard-library modules (`os`, `sys`, `json`, `re`, `math`, `time`, `random`, `collections`, `itertools`, `functools`, `typing`, `datetime`, `string`, `copy`), and for each library it doesn't recognize, asks the agent to find and summarize its official docs in 2–3 sentences, plus the most relevant API for a typical snippet. If your code has no unusual imports, it correctly says *"No unfamiliar libraries detected — nothing to look up"* instead of searching just for the sake of it.
 - **Further resources** (`find_resources`) — first calls `extract_code_topic()` (through `TOPIC_EXTRACTION_PROMPT`) to name the actual algorithm or concept your code implements (e.g. *"Dijkstra's Shortest Path Algorithm"*, *"Two Pointer Technique"*) rather than just the language name. Then it runs a video-focused search (`site:youtube.com`) followed by an article search (`site:geeksforgeeks.org OR site:realpython.com OR docs`), skipping any URL the video search already found.
@@ -233,15 +238,15 @@ Both paths return structured citations — `title`, `url`, a trimmed `snippet`, 
 
 ### 3.8 Persistent Weakness Tracking
 
-Every submission you analyze — language, whether it had a syntax error, a logic error, and/or a timeout — is saved to a persistent [ChromaDB](https://www.trychroma.com/) collection (`store.record_submission`), keyed by a UUID with metadata (`language`, `syntax_error`, `logical_error`, `tle`, `date`) and an embedding of the code (via `sentence-transformers/all-MiniLM-L6-v2`, wrapped by `langchain_huggingface.HuggingFaceEmbeddings`).
+Every submission you analyze — language, whether it had a syntax error, a logic error, and/or a timeout — gets saved to a persistent [ChromaDB](https://www.trychroma.com/) collection (`store.record_submission`), keyed by a UUID with metadata (`language`, `syntax_error`, `logical_error`, `tle`, `date`) and an embedding of the code (via `sentence-transformers/all-MiniLM-L6-v2`, wrapped by `langchain_huggingface.HuggingFaceEmbeddings`).
 
 Once you have at least two submissions in a given language, `get_weakness_note()` counts how many of your errors fell into each category and tells you which one is highest, as a percentage: *"Across 7 python submissions, 57% of your errors are Logical errors. Focus on this."* With fewer than two submissions, it says so plainly instead of guessing from too little data. With zero errors in your history, it congratulates you on a clean record instead.
 
-> **A note for the technically curious:** the collection is set up with `hnsw:space: cosine` and an embedding is stored for every submission, but right now the weakness-lookup and dashboard logic reads submissions back by metadata filtering (`collection.get(where=...)`), not a vector similarity search. The embeddings are there and ready for a future "show me submissions similar to this one" feature — see the [roadmap discussion](#7-contributing) for where that could go next — but that specific feature isn't built yet.
+> **A note on where this could go next:** I set up the collection with `hnsw:space: cosine` and store an embedding for every submission, but right now the weakness-lookup and dashboard logic reads submissions back by metadata filtering (`collection.get(where=...)`), not a vector similarity search. The embeddings are there and ready for a future "show me submissions similar to this one" feature — see the [roadmap discussion](#7-contributing) for where I'd take that next — but I haven't built that specific piece yet.
 
 ### 3.9 Skill Dashboard
 
-The **My Progress** tab (backed by one combined read, `get_progress_snapshot()`, to avoid extra database round-trips) shows three views built from the same submission history:
+The **My Progress** tab (backed by one combined read, `get_progress_snapshot()`, so I'm not hitting the database over and over) shows three views built from the same submission history:
 
 1. A **revision table** — one row per language, with columns Submissions / Syntax Errors / Logical Errors / TLE Count / Last Seen.
 2. A **skill breakdown donut chart** (Plotly, `go.Pie`) — three categories, *Syntax Mastery*, *Logic Mastery*, *Performance Mastery*, each worked out as `total submissions − error count in that category`, with the largest slice pulled out visually.
@@ -256,7 +261,7 @@ The **My Progress** tab (backed by one combined read, `get_progress_snapshot()`,
 
 ### 3.10 Context-Aware Follow-Up Chat
 
-The **Chat / Follow-up** tab lets you keep asking questions about whatever you most recently analyzed. The system prompt (`FOLLOWUP_SYSTEM_PROMPT_TEMPLATE`) is rebuilt for every message with your last-used explanation level, language, and exact code snippet baked in, so a question like *"why did you suggest that fix?"* has real context behind it instead of starting from zero. Until you've run at least one analysis, the chatbot asks you to do that first instead of pretending to answer without any context.
+The **Chat / Follow-up** tab lets you keep asking questions about whatever you most recently analyzed. The system prompt (`FOLLOWUP_SYSTEM_PROMPT_TEMPLATE`) rebuilds itself for every message with your last-used explanation level, language, and exact code snippet baked in, so a question like *"why did you suggest that fix?"* has real context behind it instead of starting from zero. Until you've run at least one analysis, the chatbot asks you to do that first instead of pretending to answer without any context.
 
 ### 3.11 Downloadable Session Report
 
@@ -266,18 +271,20 @@ Every finished analysis gets bundled into a single Markdown report (`build_sessi
 
 ### Prerequisites
 
-- **Python 3.x** — no specific minimum version is pinned in `requirements.txt` or anywhere else in the source, so any reasonably current Python 3 interpreter should work. Pin an exact floor once you've settled on a tested baseline.
+- **Python 3.x** — I haven't pinned a specific minimum version in `requirements.txt` or anywhere else, so any reasonably current Python 3 interpreter should work. I'll pin an exact floor once I've settled on a tested baseline.
 - **A Groq API key** — needed for every LLM-backed feature. Get one at [console.groq.com](https://console.groq.com).
 - **`git`**, to clone the repository.
 - **No local Node.js, JDK, or C++ toolchain needed** — JavaScript, Java, and C++ execution happens remotely through Judge0 (see [3.4](#34-execution-verified-multi-language-error-detection)). Only Python execution is local, and it reuses the interpreter already running the app.
 - *(Optional)* A [RapidAPI](https://rapidapi.com/judge0-official/api/judge0-ce) key for the RapidAPI-hosted Judge0 instance, if you want higher rate limits than the free public `ce.judge0.com` instance.
 
+Don't want to set any of this up locally? I've already deployed it here: **[CodeMentor PRO — Live Demo](https://huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO?logs=container)**.
+
 ### Step-by-step setup
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd <your-repo-directory>
+git clone https://github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer.git
+cd CodeMentor-PRO-Adaptive-Code-Explainer
 
 # 2. Create and activate a virtual environment
 python -m venv venv
@@ -308,7 +315,7 @@ GROQ_API_KEY1=gsk_your_key_here
 # STORE_PATH=./data/progress.json
 ```
 
-> ⚠️ **Note the exact variable name:** the app reads `GROQ_API_KEY1`, not the more usual `GROQ_API_KEY`. This trips people up on the first run — if the app says the LLM isn't configured, check this first.
+> ⚠️ **Note the exact variable name:** the app reads `GROQ_API_KEY1`, not the more usual `GROQ_API_KEY`. This tripped me up on my own first run — if the app says the LLM isn't configured, check this first.
 
 You don't need to create the `data/` folder yourself — it's created automatically the first time you import the app (`os.makedirs(_db_dir, exist_ok=True)` in `store.py`), and the embedding model (`all-MiniLM-L6-v2`) downloads automatically from Hugging Face on first run. That means your very first launch needs internet access and will take a bit longer than the ones after it.
 
@@ -390,7 +397,7 @@ Open **My Progress** and click **🔄 Refresh** any time to pull the latest data
 | Visualization | Plotly (`go.Pie`) for the skill chart | `store.py` |
 | Config | `python-dotenv` + `os.environ` | `config.py` |
 
-`requirements.txt` also lists `matplotlib` and `pandas`. `matplotlib` is imported in `store.py` (with the `Agg` backend set), but the actual skill chart is built with Plotly, not `pyplot` — this might be left over from an earlier charting approach, or needed elsewhere; its exact remaining role isn't clear from the reviewed source. `pandas` isn't directly imported in any of the reviewed modules either, and is most likely a dependency of something else (e.g. `gr.Dataframe` or `chromadb`) rather than something the project calls directly.
+`requirements.txt` also lists `matplotlib` and `pandas`. I import `matplotlib` in `store.py` (with the `Agg` backend set), but I actually built the skill chart with Plotly, not `pyplot` — that's probably left over from an earlier version of the charting, or something else needs it; I honestly can't tell you its exact remaining role right now. `pandas` isn't directly imported anywhere in my code either — it's most likely a dependency of something else (like `gr.Dataframe` or `chromadb`) rather than something I call directly.
 
 ### 6.2 Data flow — the "Approve & Run Analysis" pipeline
 
@@ -439,30 +446,32 @@ flowchart TD
 
 ### 6.4 Design choices worth calling out
 
-- **`engine_failure` as its own signal.** `ExecutionResult.engine_failure` clearly separates "the tool couldn't check" from "the code is wrong," which is what keeps the fallback-to-static-estimate path honest instead of silently worse.
+- **`engine_failure` as its own signal.** `ExecutionResult.engine_failure` clearly separates "the tool couldn't check" from "the code is wrong," which is what keeps my fallback-to-static-estimate path honest instead of silently worse.
 - **`_safe_call` limits the blast radius.** Every LLM/execution call in `app.py` is wrapped so `LLMNotConfiguredError` (missing API key) is told apart from a generic failure, and neither one ever shows a raw Python traceback in the UI.
 - **JSON contracts live in one file.** Every prompt in `prompts.py` defines its exact expected output shape right there, and `llm.call_groq_json` enforces JSON mode plus a fallback parser (stripping stray markdown fences), so a broken response falls back to an empty result instead of crashing the app.
-- **Checking, not just claiming, wherever it's possible.** Cleanup equivalence and optimization speedups aren't just asserted by the LLM — for Python, they're independently confirmed by actually running the code (see 3.5 and 3.6).
+- **Checking, not just claiming, wherever I can.** Cleanup equivalence and optimization speedups aren't just asserted by the LLM — for Python, I independently confirm them by actually running the code (see 3.5 and 3.6).
 
 ## 7. Contributing
+
+If you want to contribute, fork the repo from **[github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer](https://github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer)** and follow along below.
 
 ### Development setup
 
 ```bash
 git clone <your-fork-url>
-cd <your-repo-directory>
+cd CodeMentor-PRO-Adaptive-Code-Explainer
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
 
-No `.env.example` file was among the reviewed source files, so create your `.env` manually using the variable list in [Section 4](#4-installation) — adding a checked-in `.env.example` (with placeholder values only) would make a good first issue.
+I haven't added a `.env.example` file yet, so create your `.env` manually using the variable list in [Section 4](#4-installation) — adding a checked-in `.env.example` (with placeholder values only) would make a good first contribution.
 
-### Coding conventions used in this codebase
+### Coding conventions I've used in this codebase
 
-Please follow the patterns already in place rather than introducing new ones for the same problem:
+Please follow the patterns I've already put in place rather than introducing new ones for the same problem:
 
-- **Module-level docstrings** that explain *why*, not just *what* (see the top of any file in this repo for the expected tone and level of detail).
+- **Module-level docstrings** that explain *why*, not just *what* (see the top of any file in this repo for the tone and level of detail I'm going for).
 - **`dataclass` for structured results** — `ExecutionResult` in `sandbox.py` is the pattern to follow for any new structured return type.
 - **Keep prompts and their JSON contracts in `prompts.py`**, not scattered inline in `agent.py` or `app.py`.
 - **Route all LLM/execution calls through `_safe_call`-style wrapping** in the UI layer — new features should never let an exception reach Gradio as a raw traceback.
@@ -476,7 +485,7 @@ Please follow the patterns already in place rather than introducing new ones for
 
 ### Testing
 
-There's no automated test suite among the reviewed source files. The best places to start, given their clear input/output shapes: `judge0.py`'s status-code mapping (`_STATUS_*` constants → `ExecutionResult`), `sandbox.py`'s timeout threshold logic, and `store.py`'s aggregation functions (`_build_revision_table`, `_build_skill_pie_chart`, `_build_skill_summary`). All of these are pure-ish functions over metadata, so they're easy to unit test without needing a live Groq or Judge0 connection.
+I haven't written an automated test suite yet. If you want to help, the best places to start, given their clear input/output shapes, are: `judge0.py`'s status-code mapping (`_STATUS_*` constants → `ExecutionResult`), `sandbox.py`'s timeout threshold logic, and `store.py`'s aggregation functions (`_build_revision_table`, `_build_skill_pie_chart`, `_build_skill_summary`). All of these are pure-ish functions over metadata, so they're easy to unit test without needing a live Groq or Judge0 connection.
 
 ### Pull request process
 
@@ -485,17 +494,17 @@ There's no automated test suite among the reviewed source files. The best places
 3. Confirm the app still boots with `python app.py` and that `.env` values (especially `GROQ_API_KEY1`) are never committed.
 4. Open the PR with a description of what changed and why, and link any related issue.
 
-No branch protection rules, required reviewers, or CI checks are set up in the reviewed files — until those exist, treat the steps above as the working standard, and consider adding CI (even a simple lint + import-check workflow) as an early contribution.
+I haven't set up branch protection rules, required reviewers, or CI checks yet — until those exist, treat the steps above as the working standard. Adding CI (even a simple lint + import-check workflow) would be a good early contribution.
 
 ## 8. License & Acknowledgments
 
 ### License
 
-No LICENSE file was among the reviewed source files, so the project doesn't have a declared license yet. Add one (e.g. MIT or Apache-2.0) before treating this as open source, and update the badge at the top of this README once you do.
+I haven't added a LICENSE file yet, so the project doesn't have a declared license right now. I'll add one (probably MIT or Apache-2.0) before treating this as properly open source, and I'll update the badge at the top of this README once I do.
 
 ### Acknowledgments
 
-CodeMentor PRO is built on top of, and grateful to:
+CodeMentor PRO is built on top of, and I'm grateful to:
 
 - **[Groq](https://groq.com)** — LLM inference (explanations, cleanup, optimization review, logical-error detection, vision OCR)
 - **[Judge0 CE](https://ce.judge0.com)** — free, real code execution for JavaScript, Java, and C++
@@ -508,4 +517,7 @@ CodeMentor PRO is built on top of, and grateful to:
 
 ---
 
-*This README was written from the project's own source files (`app.py`, `agent.py`, `llm.py`, `prompts.py`, `error_detector.py`, `sandbox.py`, `judge0.py`, `store.py`, `config.py`, `requirements.txt`), so every claim above can be traced back to actual code, not aspirational description. A few specifics — exact Python version floor, license, default host/port, and CI/test coverage — couldn't be confirmed from the reviewed files, and are called out inline above instead of assumed.*
+📎 **Repo:** [github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer](https://github.com/Urvish2007/CodeMentor-PRO-Adaptive-Code-Explainer)
+📎 **Live demo:** [huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO](https://huggingface.co/spaces/Urvxshhhhh0201/CodeMentor-PRO?logs=container)
+
+*I wrote this README straight from my own source files (`app.py`, `agent.py`, `llm.py`, `prompts.py`, `error_detector.py`, `sandbox.py`, `judge0.py`, `store.py`, `config.py`, `requirements.txt`), so every claim above traces back to actual code I wrote, not marketing description. A few specifics — exact Python version floor, license, default host/port, and test coverage — I couldn't confirm myself yet, so I've called them out inline above instead of guessing.*
