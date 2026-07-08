@@ -32,6 +32,7 @@
    - [3.9 Skill Dashboard](#39-skill-dashboard)
    - [3.10 Context-Aware Follow-Up Chat](#310-context-aware-follow-up-chat)
    - [3.11 Downloadable Session Report](#311-downloadable-session-report)
+   - [3.12 Demo video](#312-Demo-video)
 4. [Installation](#4-installation)
 5. [Usage Guide](#5-usage-guide)
 6. [Technical Design & Architecture](#6-technical-design--architecture)
@@ -266,6 +267,13 @@ The **Chat / Follow-up** tab lets you keep asking questions about whatever you m
 ### 3.11 Downloadable Session Report
 
 Every finished analysis gets bundled into a single Markdown report (`build_session_report`) with the original code, explanation, analogy, error/weakness review, cleanup diff, optimization review, documentation findings, and further resources — saved to a temp file and offered as a direct download. If the report fails to generate for any reason, the app shows a warning without blocking the rest of your results from displaying.
+### 3.12 Demo video
+
+
+https://github.com/user-attachments/assets/a4fd6329-2690-4037-9389-8ff9bd34bde8
+
+
+Quality is blur because original screen recording was very large. i've compressed it 3x times to get fit in readme.
 
 ## 4. Installation
 
