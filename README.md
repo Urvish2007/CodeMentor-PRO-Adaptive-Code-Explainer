@@ -33,6 +33,7 @@
    - [3.10 Context-Aware Follow-Up Chat](#310-context-aware-follow-up-chat)
    - [3.11 Downloadable Session Report](#311-downloadable-session-report)
    - [3.12 Demo video](#312-Demo-video)
+   - [3.13 Dashboard v2 & new tools](#313-dashboard-v2--new-tools)
 4. [Installation](#4-installation)
 5. [Usage Guide](#5-usage-guide)
 6. [Technical Design & Architecture](#6-technical-design--architecture)
@@ -274,6 +275,29 @@ https://github.com/user-attachments/assets/a4fd6329-2690-4037-9389-8ff9bd34bde8
 
 
 Quality is blur because original screen recording was very large. i've compressed it 3x times to get fit in readme.
+
+### 3.13 Dashboard v2 & new tools
+
+**Statistics fixes** (`store.py`, `error_detector.py`)
+- Runtime errors are now recorded. Before, a submission that crashed counted as clean.
+- Each record notes whether it was **verified by real execution** or only an LLM estimate. Each record also gets a timestamp.
+- Skill mastery is now a real rate: the % of submissions without each error type. The old pie compared counts with each other, so it always showed about 33% each, even with no data. Now an empty history shows an empty state.
+- Stats refresh on page load, when you open the tab, and after every analysis. Before, they were computed once, when the server started.
+- Older records without the new fields still count correctly.
+
+**New dashboard** (My Progress)
+- KPI tiles: submissions, clean rate, verified share, day streak, top language and weakest area.
+- Activity chart (last 14 days, clean vs with issues).
+- Revision table with Clean % and Runtime columns.
+- Recent submissions list.
+- Trend line in the summary.
+- **Export CSV** of your full history.
+
+**New tools**
+- **▶️ Run with your own input:** run the code with custom stdin, optionally with expected output. You get a line-by-line pass/fail diff. This uses the same local sandbox and Judge0 engines, and runs are not recorded as submissions.
+- **🧠 Similar past code:** semantic search over your saved submissions (ChromaDB embeddings). Shows similar code you wrote before and the mistakes it had.
+- **📏 Code metrics:** instant static metrics (lines, functions, loops, nesting depth, McCabe complexity with an A–D rating, and hints). Exact for Python through `ast`; a heuristic for JS, Java and C++.
+- **🎯 Practice coach:** an AI-generated exercise that trains your weakest error type. **Load starter code** puts the skeleton in the editor.
 
 ## 4. Installation
 

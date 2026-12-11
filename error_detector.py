@@ -122,6 +122,12 @@ def detect_errors(code: str, language: str) -> dict:
         except Exception as e:
             result["logical"] = {"found": False, "issues": [], "error": str(e)}
 
-    record_submission(language, code, syntax_error=syntax_err, logical_error=logical_err, tle=tle_err)
+    # runtime_error and verified were not recorded before, so a crashing submission counted as clean
+    # on the dashboard and LLM estimates looked the same as real execution results.
+    record_submission(
+        language, code, syntax_error=syntax_err, logical_error=logical_err, tle=tle_err,
+        runtime_error=bool(result["runtime"].get("found")),
+        verified=result["verified_by_execution"],
+    )
     result["weakness_note"] = get_weakness_note(language)
     return result
