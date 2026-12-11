@@ -118,3 +118,19 @@ Original snippet ({language}):
 {code}"""
 
 RESOURCE_QUERY_HINT = "site:geeksforgeeks.org OR site:realpython.com OR docs"
+
+PRACTICE_PROMPT = """You are CodeMentor's practice coach. Create ONE original coding exercise that trains the
+learner's weak area. Rules:
+- Language: {language}. Difficulty: {difficulty}. Weak area to train: {weak_area}.
+- If the weak area is "Performance (TLE)", the naive solution must be too slow so the learner needs a better
+  algorithm or data structure. If it is "Logical", include tricky edge cases (empty input, duplicates, bounds).
+  If it is "Runtime", include inputs that crash careless code (division by zero, index errors, None/null).
+  If it is "Syntax", make it a short exercise using several language constructs correctly.
+- The program reads from standard input and writes to standard output, so it can be run with custom input.
+- Keep the statement under 150 words. Do NOT include the solution.
+Return JSON with exactly these keys:
+{{"title": str, "concept": str, "problem": str, "input_format": str, "output_format": str,
+  "examples": [{{"input": str, "output": str, "explanation": str}}], "constraints": [str],
+  "hints": [str], "starter_code": str}}
+"examples" has 2 items; "hints" has 2-3 items that nudge without solving; "starter_code" is a {language}
+skeleton that reads the input and leaves the logic as a TODO."""
