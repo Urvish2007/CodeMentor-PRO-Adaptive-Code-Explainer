@@ -1,0 +1,21 @@
+{
+  "_note": "Floors the CI gate enforces. offline-python was measured in Dec 2026 (execution layer only). Fill the null values in 'full' from your first real run with the API key, then keep them up to date.",
+  "profiles": {
+    "offline-python": {
+      "recall.syntax.rate": {"min": 1.0},
+      "recall.runtime.rate": {"min": 1.0},
+      "recall.tle.rate": {"min": 1.0},
+      "false_alarm.any.rate": {"max": 0.0},
+      "execution_coverage": {"min": 1.0}
+    },
+    "full": {
+      "recall.syntax.rate": {"min": null},
+      "recall.runtime.rate": {"min": null},
+      "recall.tle.rate": {"min": null},
+      "recall.logic.rate": {"min": null},
+      "false_alarm.any.rate": {"max": null},
+      "macro_f1": {"min": null},
+      "execution_coverage": {"min": null}
+    }
+  }
+}

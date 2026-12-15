@@ -181,8 +181,9 @@ def on_approve_run(code, language, level, progress=gr.Progress()):
         if err_result["tle"]["found"]:
             content_lines.append(f"🟠 **TLE**: {err_result['tle']['message']}")
         for issue in err_result["logical"]["issues"]:
+            where = f" (line {issue['line']})" if issue.get("line") else ""  # the prompt now asks for a line number
             content_lines.append(
-                f"🟡 **Logical issue**: {issue.get('description', '')}\n   ↳ Fix: {issue.get('suggested_fix', '')}"
+                f"🟡 **Logical issue**{where}: {issue.get('description', '')}\n   ↳ Fix: {issue.get('suggested_fix', '')}"
             )
         for bug in bugs:
             content_lines.append(f"🟡 {bug.get('description', '')}\n   ↳ Fix: {bug.get('concrete_fix', '')}")

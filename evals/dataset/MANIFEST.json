@@ -1,0 +1,17 @@
+{
+  "rows": 96,
+  "by_label": {
+    "clean": 16,
+    "logic": 32,
+    "runtime": 16,
+    "syntax": 16,
+    "tle": 16
+  },
+  "by_language": {
+    "cpp": 24,
+    "java": 24,
+    "javascript": 24,
+    "python": 24
+  },
+  "sha256": "c2dd1d26153cda07b6f5545ca24e003b2406bd9f94dfd1235c34ce836ab8891b"
+}

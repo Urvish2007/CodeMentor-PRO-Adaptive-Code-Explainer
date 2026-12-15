@@ -4,9 +4,8 @@ Handles API connection and bulletproof JSON parsing.
 """
 import json
 from groq import Groq
-from config import GROQ_API_KEY1, GROQ_MODEL
 import base64
-from config import GROQ_API_KEY1, GROQ_MODEL, GROQ_VISION_MODEL
+from config import GROQ_API_KEY1, GROQ_MODEL, GROQ_VISION_MODEL, LLM_TEMPERATURE_OVERRIDE
 
 _client = None
 
@@ -22,6 +21,11 @@ def _get_client() -> Groq:
             raise LLMNotConfiguredError("GROQ_API_KEY is not set.")
         _client = Groq(api_key=GROQ_API_KEY1)
     return _client
+
+
+def _temp(default: float) -> float:
+    # evals set CM_LLM_TEMPERATURE to pin every call to one value; the app never sets it
+    return float(LLM_TEMPERATURE_OVERRIDE) if LLM_TEMPERATURE_OVERRIDE else default
 
 def call_groq_vision_ocr(image_path: str) -> str:
     """
@@ -62,7 +66,7 @@ def call_groq_text(system_prompt: str, user_content: str, temperature: float = 0
     client = _get_client()
     response = client.chat.completions.create(
         model=GROQ_MODEL,
-        temperature=temperature,
+        temperature=_temp(temperature),
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
@@ -102,7 +106,7 @@ def call_groq_json(system_prompt: str, user_content: str, temperature: float = 0
     client = _get_client()
     response = client.chat.completions.create(
         model=GROQ_MODEL,
-        temperature=temperature,
+        temperature=_temp(temperature),
         response_format={"type": "json_object"},
         messages=[
             {
