@@ -11,9 +11,9 @@ back to the same LLM static-estimate prompt used before, so the app never
 just fails a submission outright - it degrades honestly instead.
 """
 from sandbox import execute_code
-from store import record_submission, get_weakness_note
 from llm import call_groq_json
-from prompts import LOGICAL_ERROR_PROMPT, STATIC_ANALYSIS_PROMPT
+from config import PROMPT_HARDENING
+from prompts import LOGICAL_ERROR_PROMPT, STATIC_ANALYSIS_PROMPT, build_code_message
 
 
 def _run_static_estimate(code: str, language: str) -> dict:
@@ -26,7 +26,7 @@ def _run_static_estimate(code: str, language: str) -> dict:
         "tle_err": False,
     }
     try:
-        static_result = call_groq_json(STATIC_ANALYSIS_PROMPT, f"Language: {language}\n\nCode:\n{code}")
+        static_result = call_groq_json(STATIC_ANALYSIS_PROMPT, build_code_message(code, language, PROMPT_HARDENING))
     except Exception as e:
         out["syntax"]["message"] = f"{language} static analysis unavailable: {e}"
         return out
@@ -61,7 +61,10 @@ def _run_static_estimate(code: str, language: str) -> dict:
     return out
 
 
-def detect_errors(code: str, language: str) -> dict:
+def detect_errors(code: str, language: str, record: bool = True) -> dict:
+    # record=False is for evals: run the exact same checks without writing the
+    # benchmark programs into the user's progress store (and without loading
+    # ChromaDB + the embedding model at all).
     result = {
         "syntax": {"found": False, "message": ""},
         "runtime": {"found": False, "message": ""},
@@ -115,7 +118,7 @@ def detect_errors(code: str, language: str) -> dict:
     logical_err = False
     if not syntax_err:
         try:
-            llm_result = call_groq_json(LOGICAL_ERROR_PROMPT, f"Language: {language}\n\nCode:\n{code}")
+            llm_result = call_groq_json(LOGICAL_ERROR_PROMPT, build_code_message(code, language, PROMPT_HARDENING))
             if llm_result.get("logical_errors_found"):
                 logical_err = True
                 result["logical"] = {"found": True, "issues": llm_result.get("issues", [])}
@@ -124,10 +127,12 @@ def detect_errors(code: str, language: str) -> dict:
 
     # runtime_error and verified were not recorded before, so a crashing submission counted as clean
     # on the dashboard and LLM estimates looked the same as real execution results.
-    record_submission(
-        language, code, syntax_error=syntax_err, logical_error=logical_err, tle=tle_err,
-        runtime_error=bool(result["runtime"].get("found")),
-        verified=result["verified_by_execution"],
-    )
-    result["weakness_note"] = get_weakness_note(language)
+    if record:
+        from store import record_submission, get_weakness_note  # heavy import, only when we really record
+        record_submission(
+            language, code, syntax_error=syntax_err, logical_error=logical_err, tle=tle_err,
+            runtime_error=bool(result["runtime"].get("found")),
+            verified=result["verified_by_execution"],
+        )
+        result["weakness_note"] = get_weakness_note(language)
     return result

@@ -44,3 +44,13 @@ JUDGE0_TIMEOUT_SECONDS = float(os.environ.get("JUDGE0_TIMEOUT_SECONDS", "10.0"))
 #   "judge0" - routes Python through Judge0 too, for full engine parity with
 #             C++/Java. Adds network latency + a dependency on Judge0 uptime.
 PYTHON_EXECUTION_ENGINE = os.environ.get("PYTHON_EXECUTION_ENGINE", "local").strip().lower()
+
+# ---- Evaluation knobs (used by evals/, safe defaults for the app) ----
+# Empty = every call keeps its own default temperature. Set e.g. "0" to make
+# the LLM passes as repeatable as the API allows when measuring run-to-run variance.
+LLM_TEMPERATURE_OVERRIDE = os.environ.get("CM_LLM_TEMPERATURE", "").strip()
+
+# "1" (default) = submitted code is wrapped in tags and marked as untrusted
+# before it goes to the LLM, so comments inside it can't pose as instructions.
+# Set "0" only to measure the old behaviour in the prompt-injection eval.
+PROMPT_HARDENING = os.environ.get("CM_PROMPT_HARDENING", "1").strip() != "0"

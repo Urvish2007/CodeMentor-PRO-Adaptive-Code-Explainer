@@ -4,3 +4,6 @@ venv/
 __pycache__/
 *.pyc
 data/
+
+# eval outputs (run logs, reports); baseline.json and the dataset are tracked
+evals/results/

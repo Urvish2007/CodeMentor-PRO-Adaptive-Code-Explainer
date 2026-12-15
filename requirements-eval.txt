@@ -1,0 +1,9 @@
+# Enough to run the evals and tests without the full app stack (no gradio, chromadb, langchain).
+groq
+python-dotenv
+requests
+numpy
+matplotlib   # config.py imports it
+pytest
+scikit-learn # tests cross-check the metrics against it
+scipy        # same

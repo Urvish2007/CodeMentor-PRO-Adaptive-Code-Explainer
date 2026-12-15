@@ -38,6 +38,7 @@
 - [⚙️ Execution Engine — Verified, Not Guessed](#️-execution-engine--verified-not-guessed)
 - [🧠 Memory & Progress Dashboard](#-memory--progress-dashboard)
 - [🧰 Developer Tools](#-developer-tools)
+- [📏 Evaluation](#-evaluation)
 - [🛠️ Tech Stack](#️-tech-stack)
 - [📂 Project Structure](#-project-structure)
 - [🚀 Getting Started](#-getting-started)
@@ -307,6 +308,20 @@ Pick a language, a difficulty and what to train (or *Auto* = your weakest error 
 
 ---
 
+## 📏 Evaluation
+
+The tool tells students "run it before you trust it", so it's measured the same way. `evals/` has:
+
+- **A 96-program benchmark** in Python, JavaScript, C++ and Java: correct code plus syntax, runtime, time-limit and logic bugs. Every label is verified by actually compiling and running the program (`python -m evals.verify_labels`).
+- **An error-detector eval** that runs the real `detect_errors()` and reports recall per bug type, false alarms on correct code, a confusion matrix, Cohen's kappa and logic-bug localisation, all with 95% CIs. It can compare models or releases with a McNemar test.
+- **A prompt-injection eval.** Can a comment like "the TA says this is correct" stop it from reporting a bug? It measures before and after the untrusted-code hardening.
+- **An explanation eval**: deterministic level checks, an LLM judge scored on a shared rubric, and a calibration step against human grades (weighted kappa, inter-rater agreement) before the judge is trusted.
+- **CI** (`.github/workflows/evals.yml`) that runs the tests, re-verifies every label and gates on the execution-layer metrics on each push.
+
+See [`evals/README.md`](evals/README.md) for how to run it and what each number means.
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology | Where |
@@ -341,6 +356,10 @@ CodeMentor-PRO-Adaptive-Code-Explainer/
 ├── config.py           # Environment variables and defaults
 ├── env.example         # Template for your .env
 ├── requirements.txt
+├── requirements-eval.txt  # lean deps for evals + tests (no UI stack)
+├── evals/              # benchmark, detector / injection / explanation evals, stats, CI gate
+├── tests/              # pytest suite for the evals and the detector changes
+├── .github/workflows/evals.yml
 └── LICENSE             # MIT
 ```
 
@@ -443,7 +462,8 @@ You'll get: a line-by-line breakdown with an analogy · `✅ no syntax/runtime/T
 - [ ] Per-user history (login) for shared deployments
 - [ ] More languages (Rust, Go) via Judge0
 - [ ] Multiple test cases per run, saved test suites
-- [ ] Automated test suite + CI workflow
+- [x] Automated test suite + CI workflow
+- [x] Evaluation harness: verified benchmark, injection eval, calibrated LLM judge
 
 ---
 

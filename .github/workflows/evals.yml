@@ -1,0 +1,71 @@
+name: evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also run the LLM evals (needs the GROQ_API_KEY1 repo secret)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 * * 1"   # weekly full run, Monday 03:17 UTC
+
+jobs:
+  checks:
+    # no secrets needed: unit tests, label verification, and the execution layer eval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -r requirements-eval.txt
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Every benchmark label is true (compiles and runs all programs)
+        run: |
+          python -m evals.verify_labels
+          python -m evals.verify_labels --dataset evals/dataset/injection.jsonl
+      - name: Execution layer eval + regression gate
+        run: |
+          python -m evals.run_detector_eval --offline --languages python --run-id ci-offline
+          python -m evals.report evals/results/ci-offline.jsonl
+          python -m evals.gate evals/results/ci-offline.summary.json --profile offline-python
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-eval
+          path: evals/results/
+
+  llm-eval:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full)
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY1: ${{ secrets.GROQ_API_KEY1 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-eval.txt
+      - name: Full detector eval (sandbox + Judge0 + LLM)
+        run: |
+          python -m evals.run_detector_eval --run-id ci-full
+          python -m evals.report evals/results/ci-full.jsonl
+          python -m evals.gate evals/results/ci-full.summary.json --profile full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-eval
+          path: evals/results/
