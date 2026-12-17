@@ -10,7 +10,13 @@ load_dotenv()  # .env file ko actual environment mein load karta hai
 # ---- Groq LLM ----
 # Support either env var name so existing deployments (GROQ_API_KEY1) and the
 # conventional name (GROQ_API_KEY, used internally by langchain_groq) both work.
-GROQ_API_KEY1 = os.environ.get("GROQ_API_KEY1")
+GROQ_API_KEY1 = (os.environ.get("GROQ_API_KEY1") or os.environ.get("GROQ_API_KEY") or "").strip().strip('"').strip("'") or None
+
+# logs mein sirf key ki jhalak dikhao (poori key kabhi print nahi hoti), taaki pata chale kaunsi key load hui
+if GROQ_API_KEY1:
+    print(f"[config] Groq key loaded: {GROQ_API_KEY1[:4]}...{GROQ_API_KEY1[-4:]} (length {len(GROQ_API_KEY1)})", flush=True)
+else:
+    print("[config] Groq key NOT set", flush=True)
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")  # llama-3.3-70b-versatile deprecated by Groq (2026-06-17)
 GROQ_VISION_MODEL = os.environ.get("GROQ_VISION_MODEL", "qwen/qwen3.6-27b")
 
